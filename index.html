@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigma: How To Guide — Zinc</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F7E2DA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden;width:100vw;height:100vh}
+.slide{position:absolute;width:100vw;height:100vh;display:none;flex-direction:column;padding:70px 80px 50px}
+.slide.active{display:flex}
+.logo{position:absolute;top:24px;left:36px}
+.slide-num{position:absolute;bottom:24px;right:36px;color:#6C6C6C;font-size:13px}
+.nav-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;max-width:300px;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#ccc;cursor:pointer;transition:background .2s}
+.dot.active{background:#00FFCE}
+.card-dark{background:#000;color:#fff;border-radius:12px;padding:20px 24px}
+.card{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.code{background:#111;color:#00FFCE;font-family:monospace;padding:4px 10px;border-radius:6px;font-size:14px;display:inline-block}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.steps{list-style:none;counter-reset:steps}
+.steps li{counter-increment:steps;padding:8px 0 8px 36px;position:relative;border-bottom:1px solid #eee;font-size:15px;color:#333}
+.steps li::before{content:counter(steps);position:absolute;left:0;top:8px;width:22px;height:22px;background:#00FFCE;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#000}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th{background:#000;color:#fff;padding:10px 16px;font-size:13px;text-align:left}
+td{padding:9px 16px;border-bottom:1px solid #f0f0f0;font-size:14px;color:#444}
+h1{font-size:52px;font-weight:800;color:#000;line-height:1.1}
+h2{font-size:34px;font-weight:700;color:#000;margin-bottom:16px}
+h3{font-size:18px;color:#00FFCE;margin-bottom:10px;font-weight:700}
+h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px}
+p.lead{font-size:18px;color:#444;margin-bottom:16px}
+p.sub{font-size:16px;color:#6C6C6C;margin-top:12px}
+.teal{color:#00FFCE}
+.tip{background:#000;color:#fff;border-radius:10px;padding:14px 20px;font-size:15px;margin-top:16px}
+.pill{background:#000;color:#fff;border-radius:20px;padding:6px 16px;font-size:13px;display:inline-block;margin:4px}
+.pill-row{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:13px}
+.gray{color:#6C6C6C}
+ul.plain{list-style:none;padding:0}
+ul.plain li{padding:5px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.1);color:#eee}
+ul.plain li:last-child{border-bottom:none}
+.spacer{flex:1}
+.centered{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.teal-bar{background:#00FFCE;color:#000;border-radius:8px 8px 0 0;padding:8px 16px;font-size:13px;font-weight:700}
+.warn-bar{background:#6C6C6C;color:#fff;border-radius:8px 8px 0 0;padding:8px 16px;font-size:13px;font-weight:700}
+.card-dark-inner{background:#111;border-radius:0 0 8px 8px;padding:16px;color:#ddd;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s1">
+  <div class="logo">LOGO1</div>
+  <div class="centered">
+    <h1 style="font-size:58px;margin-bottom:20px">Sigma: How To Guide</h1>
+    <p class="lead">A practical walkthrough for PMs — June 2026</p>
+  </div>
+  <div class="slide-num">1 / 20</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <div class="logo">LOGO2</div>
+  <h2>What is Sigma?</h2>
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="card">
+      <h3>Live data</h3>
+      <p style="font-size:14px;color:#444">Connects directly to our data warehouse. Always up to date, no exports needed.</p>
+    </div>
+    <div class="card">
+      <h3>No SQL required</h3>
+      <p style="font-size:14px;color:#444">Build tables, charts, and calculations using a formula bar — like Google Sheets but for warehouse data.</p>
+    </div>
+    <div class="card">
+      <h3>Non-destructive</h3>
+      <p style="font-size:14px;color:#444">Explore mode is personal. You cannot break anything for anyone else.</p>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Term</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Workbook</strong></td><td>A file containing multiple pages of tables and charts</td></tr>
+      <tr><td><strong>Page</strong></td><td>A tab inside a workbook — different views of the same data</td></tr>
+      <tr><td><strong>Element</strong></td><td>Any object on a page: table, chart, filter, text block</td></tr>
+      <tr><td><strong>Formula bar</strong></td><td>Where you write functions — appears when you click a column</td></tr>
+    </tbody>
+  </table>
+  <div class="slide-num">2 / 20</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+  <div class="logo">LOGO3</div>
+  <h2>Explore Mode vs Edit Mode</h2>
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card-dark" style="padding:0;overflow:hidden">
+      <div class="teal-bar">Explore Mode</div>
+      <div class="card-dark-inner">Your changes are personal. Nobody else sees them. You can filter, group, sort freely.<br><br>This is the default when you open any workbook.</div>
+    </div>
+    <div class="card-dark" style="padding:0;overflow:hidden">
+      <div class="warn-bar">Edit Mode</div>
+      <div class="card-dark-inner">You are changing the shared workbook. Changes publish to everyone.<br><br>Only enter Edit mode if you intend to save for the team.</div>
+    </div>
+  </div>
+  <div class="tip">💡 When in doubt, stay in Explore mode. You can always switch to Edit when you're ready to save.</div>
+  <div class="slide-num">3 / 20</div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+  <div class="logo">LOGO4</div>
+  <h2>How to Filter a Column</h2>
+  <ol class="steps" style="margin-bottom:16px">
+    <li>Open a workbook and find a table</li>
+    <li>Click the dropdown arrow on any column header (e.g. "Status")</li>
+    <li>Select <strong>Filter</strong></li>
+    <li>In the left panel, choose your condition: "is", "is not", "contains", "greater than", etc.</li>
+    <li>Type or select your value</li>
+    <li>The table updates immediately — a chip appears above the table</li>
+    <li>To remove: click the <strong>×</strong> on the filter chip</li>
+  </ol>
+  <div class="pill-row">
+    <span class="pill">Status = Active</span>
+    <span class="pill">Company contains "Ltd"</span>
+  </div>
+  <div class="slide-num">4 / 20</div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="s5">
+  <div class="logo">LOGO5</div>
+  <h2>Page Controls (shared filters)</h2>
+  <p class="lead">Page controls are pre-built filter widgets at the top of a page — date pickers, dropdowns, search boxes. Changing one updates every connected table and chart on the page.</p>
+  <p style="font-size:15px;font-weight:600;color:#000;margin-bottom:8px">Steps to add a date control (for builders):</p>
+  <ol class="steps">
+    <li>Click <strong>Edit</strong> top-right to enter Edit mode</li>
+    <li>Click <strong>+</strong> in the toolbar → Controls → Date Range</li>
+    <li>Place the control on the page</li>
+    <li>In the right panel, connect it to a date column in your table</li>
+    <li>Click <strong>Publish</strong> to save</li>
+  </ol>
+  <div class="slide-num">5 / 20</div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide" id="s6">
+  <div class="logo">LOGO6</div>
+  <h2>How to Group a Table</h2>
+  <p class="lead" style="margin-bottom:10px">Grouping collapses rows by a shared value — instead of 50,000 request rows, you get one row per company.</p>
+  <ol class="steps">
+    <li>Open a table with raw data (one row per event/request/record)</li>
+    <li>Click the column you want to group by (e.g. "Company Name")</li>
+    <li>In the column header dropdown, select <strong>Group Column</strong></li>
+    <li>The table collapses — one row per unique company</li>
+    <li>A "Groupings" section appears in the left panel</li>
+    <li>To add a second level (e.g. also by Month): drag another column into the Groupings section</li>
+  </ol>
+  <div class="slide-num">6 / 20</div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide" id="s7">
+  <div class="logo">LOGO7</div>
+  <h2>Adding a Calculated Column</h2>
+  <ol class="steps" style="margin-bottom:16px">
+    <li>In a grouped table, click the <strong>+</strong> button at the top right of the table</li>
+    <li>Select <strong>Add Column</strong></li>
+    <li>A new column appears with the formula bar active</li>
+    <li>Type your function, e.g.: <span class="code">Sum([Revenue])</span></li>
+    <li>Press <strong>Enter</strong> — the column shows total revenue per group</li>
+    <li>Double-click the column header to rename it (e.g. "Total Revenue")</li>
+  </ol>
+  <div class="grid-3">
+    <div class="card-dark" style="text-align:center">
+      <div class="code" style="margin-bottom:8px">Sum([Revenue])</div>
+      <p class="small" style="color:#aaa">total per group</p>
+    </div>
+    <div class="card-dark" style="text-align:center">
+      <div class="code" style="margin-bottom:8px">CountDistinct([Request ID])</div>
+      <p class="small" style="color:#aaa">unique count</p>
+    </div>
+    <div class="card-dark" style="text-align:center">
+      <div class="code" style="margin-bottom:8px">Contains(Lower([Company Name]), "ltd")</div>
+      <p class="small" style="color:#aaa">true/false flag</p>
+    </div>
+  </div>
+  <div class="slide-num">7 / 20</div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide" id="s8">
+  <div class="logo">LOGO8</div>
+  <h2>Text Functions</h2>
+  <div class="grid-2">
+    <div class="card-dark">
+      <h4>Contains</h4>
+      <p class="small" style="color:#aaa;margin-bottom:8px">Syntax: <span class="code">Contains(string, substring)</span></p>
+      <ul class="plain" style="margin-bottom:10px">
+        <li>Case-sensitive by default</li>
+        <li>Wrap with <span class="code">Lower()</span> to ignore case</li>
+        <li>Returns True / False</li>
+      </ul>
+      <div class="code" style="display:block;margin:4px 0">Contains([Company Name], "Ltd")</div>
+      <div class="code" style="display:block;margin:4px 0">Contains(Lower([Product]), "camera")</div>
+      <div class="code" style="display:block;margin:4px 0">Contains([Notes], "urgent", "ASAP")</div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><span class="code" style="font-size:12px">Lower() / Upper()</span></td><td>Change case</td></tr>
+          <tr><td><span class="code" style="font-size:12px">Concat([A], " ", [B])</span></td><td>Join strings</td></tr>
+          <tr><td><span class="code" style="font-size:12px">Trim([Col])</span></td><td>Remove spaces</td></tr>
+          <tr><td><span class="code" style="font-size:12px">Left([Col], 3)</span></td><td>First 3 chars</td></tr>
+          <tr><td><span class="code" style="font-size:12px">Len([Col])</span></td><td>Character count</td></tr>
+          <tr><td><span class="code" style="font-size:12px">SplitPart([Col], "-", 1)</span></td><td>Split by delimiter</td></tr>
+          <tr><td><span class="code" style="font-size:12px">Replace([Col], "old", "new")</span></td><td>Substitute text</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">8 / 20</div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide" id="s9">
+  <div class="logo">LOGO9</div>
+  <h2>Aggregate Functions</h2>
+  <p style="font-size:15px;color:#444;margin-bottom:16px">Work inside a grouped table — collapse many rows into one value per group</p>
+  <div class="grid-3">
+    <div class="card-dark">
+      <h4>Calculation</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">Sum([Col])</span> — total</li>
+        <li><span class="code" style="font-size:12px">Avg([Col])</span> — average</li>
+        <li><span class="code" style="font-size:12px">Count([Col])</span> — row count</li>
+        <li><span class="code" style="font-size:12px">CountDistinct([Col])</span> — unique count</li>
+        <li><span class="code" style="font-size:12px">Min([Col]) / Max([Col])</span></li>
+        <li><span class="code" style="font-size:12px">Median([Col])</span> — middle value</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <h4>Conditional</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">SumIf([Amount], [Status]="Paid")</span></li>
+        <li><span class="code" style="font-size:12px">CountIf([Col], [Status]="Active")</span></li>
+        <li><span class="code" style="font-size:12px">AvgIf</span>, <span class="code" style="font-size:12px">MaxIf</span>, <span class="code" style="font-size:12px">MinIf</span> — same pattern</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <h4>Totals</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">GrandTotal([Col])</span> — total across ALL groups</li>
+        <li><span class="code" style="font-size:12px">PercentOfTotal([Col])</span> — this group's share</li>
+        <li><span class="code" style="font-size:12px">Subtotal([Col])</span> — within sub-group</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">9 / 20</div>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide" id="s10">
+  <div class="logo">LOGO10</div>
+  <h2>Tutorial: Revenue Summary by Company</h2>
+  <div class="grid-2">
+    <ol class="steps">
+      <li>Start with a revenue table (one row per invoice)</li>
+      <li>Group by <strong>Company Name</strong></li>
+      <li>Add column: <span class="code" style="font-size:12px">Sum([Revenue])</span> → rename "Total Revenue"</li>
+      <li>Add column: <span class="code" style="font-size:12px">Count([Request ID])</span> → rename "Total Requests"</li>
+      <li>Add column: <span class="code" style="font-size:12px">Avg([Revenue])</span> → rename "Avg per Request"</li>
+    </ol>
+    <ol class="steps" start="6">
+      <li>Add column: <span class="code" style="font-size:12px">Max([Revenue])</span> → rename "Largest Request"</li>
+      <li>Add column: <span class="code" style="font-size:12px">SumIf([Revenue], [Status]="Paid")</span> → rename "Paid Revenue"</li>
+      <li>Add column: <span class="code" style="font-size:12px">PercentOfTotal(Sum([Revenue]))</span> → rename "% of Total"</li>
+      <li>Sort by Total Revenue <strong>descending</strong></li>
+    </ol>
+  </div>
+  <div class="tip" style="margin-top:12px">You now have a full company revenue summary — no SQL needed.</div>
+  <div class="slide-num">10 / 20</div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide" id="s11">
+  <div class="logo">LOGO11</div>
+  <h2>Window Functions</h2>
+  <p style="font-size:15px;color:#444;margin-bottom:16px">Keep all rows — add a calculated value per row based on surrounding rows</p>
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card-dark">
+      <h4>Aggregate</h4>
+      <p style="color:#aaa;font-size:14px">One result per group. Rows collapse.<br>Use for: totals, counts, averages.</p>
+    </div>
+    <div class="card-dark">
+      <h4 style="color:#00FFCE">Window</h4>
+      <p style="color:#aaa;font-size:14px">One result per row. All rows kept.<br>Use for: running totals, rankings, period comparison.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card" style="font-size:14px"><strong>🔢 Running total this year?</strong><br><span class="gray">→ CumulativeSum</span></div>
+    <div class="card" style="font-size:14px"><strong>🏆 Which accounts are top 10?</strong><br><span class="gray">→ Rank</span></div>
+    <div class="card" style="font-size:14px"><strong>📅 How did this month compare to last?</strong><br><span class="gray">→ Lag</span></div>
+    <div class="card" style="font-size:14px"><strong>📈 3-month rolling average?</strong><br><span class="gray">→ MovingAvg</span></div>
+  </div>
+  <div class="slide-num">11 / 20</div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide" id="s12">
+  <div class="logo">LOGO12</div>
+  <h2>Cumulative &amp; Ranking Functions</h2>
+  <div class="grid-2">
+    <div class="card-dark">
+      <h4>Cumulative — running totals</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">CumulativeSum([Sales])</span> — running total</li>
+        <li><span class="code" style="font-size:12px">CumulativeAvg([Score])</span> — running average</li>
+        <li><span class="code" style="font-size:12px">CumulativeCount([Col])</span> — running count</li>
+        <li><span class="code" style="font-size:12px">CumulativeMax([Col]) / CumulativeMin([Col])</span></li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <h4>Ranking — position each row</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">Rank([Col])</span> — 1, 2, 2, 4 (gaps on ties)</li>
+        <li><span class="code" style="font-size:12px">RankDense([Col])</span> — 1, 2, 2, 3 (no gaps)</li>
+        <li><span class="code" style="font-size:12px">RowNumber()</span> — 1, 2, 3, 4 (always sequential)</li>
+        <li><span class="code" style="font-size:12px">Ntile([Col], 4)</span> — split into quartiles</li>
+        <li><span class="code" style="font-size:12px">RankPercentile([Col])</span> — 0.0 to 1.0</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">12 / 20</div>
+</div>
+
+<!-- SLIDE 13 -->
+<div class="slide" id="s13">
+  <div class="logo">LOGO13</div>
+  <h2>Moving &amp; Shifting Functions</h2>
+  <div class="grid-2">
+    <div class="card-dark">
+      <h4>Moving window — sliding N-row average</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">MovingAvg([Sales], 3)</span> — avg of 3 surrounding rows</li>
+        <li><span class="code" style="font-size:12px">MovingSum([Col], 7)</span> — rolling 7-row total</li>
+        <li><span class="code" style="font-size:12px">MovingMax / MovingMin / MovingCount</span></li>
+        <li style="color:#aaa">Use for: smoothing noisy data, rolling trends</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <h4>Shifting — access other rows</h4>
+      <ul class="plain">
+        <li><span class="code" style="font-size:12px">Lag([Col], 1)</span> — value from row above (prev period)</li>
+        <li><span class="code" style="font-size:12px">Lead([Col], 1)</span> — value from row below (next period)</li>
+        <li><span class="code" style="font-size:12px">First([Col])</span> — first value in group</li>
+        <li><span class="code" style="font-size:12px">Last([Col])</span> — last value in group</li>
+        <li><span class="code" style="font-size:12px">FillDown([Col])</span> — fill nulls with prior non-null</li>
+        <li style="color:#aaa">Use for: period-over-period comparisons</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">13 / 20</div>
+</div>
+
+<!-- SLIDE 14 -->
+<div class="slide" id="s14">
+  <div class="logo">LOGO14</div>
+  <h2>Tutorial: Running Totals &amp; Rankings</h2>
+  <ol class="steps" style="margin-bottom:14px">
+    <li>Start with a table grouped by <strong>Month</strong>, sorted oldest → newest</li>
+    <li>Add <span class="code" style="font-size:12px">Sum([Revenue])</span> → rename "Monthly Revenue"</li>
+    <li>Add <span class="code" style="font-size:12px">CumulativeSum(Sum([Revenue]))</span> → rename "Running Total" — grows each month</li>
+    <li>Add <span class="code" style="font-size:12px">Rank(Sum([Revenue]))</span> → rename "Revenue Rank" — ranks months best to worst</li>
+    <li>Add <span class="code" style="font-size:12px">Lag(Sum([Revenue]), 1)</span> → rename "Previous Month Revenue"</li>
+    <li>Add <span class="code" style="font-size:12px">Sum([Revenue]) - Lag(Sum([Revenue]), 1)</span> → rename "MoM Change"</li>
+  </ol>
+  <div class="tip">Sort by Revenue Rank ascending, then filter Revenue Rank ≤ 10 to see your top 10 months.</div>
+  <div class="slide-num">14 / 20</div>
+</div>
+
+<!-- SLIDE 15 -->
+<div class="slide" id="s15">
+  <div class="logo">LOGO15</div>
+  <h2>Pivot Tables</h2>
+  <p class="lead" style="margin-bottom:10px">Restructure grouped data so one dimension runs across columns and another down rows — compare two dimensions at once.</p>
+  <p style="font-size:14px;color:#6C6C6C;margin-bottom:14px;font-style:italic">Example: Revenue by Company (rows) × Month (columns)</p>
+  <ol class="steps" style="margin-bottom:14px">
+    <li>Click the element menu (⋯) on your table</li>
+    <li>Select <strong>Transform → Pivot Table</strong></li>
+    <li>Drag a dimension to <strong>Pivot Columns</strong> (e.g. Month)</li>
+    <li>Drag a dimension to <strong>Pivot Rows</strong> (e.g. Company Name)</li>
+    <li>Drag a measure to <strong>Values</strong> (e.g. <span class="code" style="font-size:12px">Sum([Revenue])</span>)</li>
+    <li>The table reshapes — each cell shows revenue for that company × month</li>
+  </ol>
+  <div class="tip">When to use: comparing a metric across two categories; building matrix views (check type × country, revenue × region × quarter).</div>
+  <div class="slide-num">15 / 20</div>
+</div>
+
+<!-- SLIDE 16 -->
+<div class="slide" id="s16">
+  <div class="logo">LOGO16</div>
+  <h2>Joining Data with Lookups</h2>
+  <p class="lead" style="margin-bottom:6px">Lookups pull columns from a second table into your current one — like VLOOKUP in Google Sheets, but cleaner.</p>
+  <p style="font-size:14px;color:#6C6C6C;margin-bottom:14px;font-style:italic">Example: You have a requests table and want to add the company's AM owner from a company table.</p>
+  <ol class="steps" style="margin-bottom:14px">
+    <li>Click your main table</li>
+    <li>Click <strong>+</strong> → Add Column → <strong>Lookup</strong></li>
+    <li>In the lookup panel, select the source table (e.g. Company table)</li>
+    <li>Set the join key — the shared column (e.g. Company ID)</li>
+    <li>Select the columns to bring in (e.g. AM Owner, Contract Start Date)</li>
+    <li>Click <strong>Done</strong> — the column appears in your table</li>
+  </ol>
+  <table>
+    <thead><tr><th>Join type</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Left join</td><td>Keep all main rows, add matching data from second table</td></tr>
+      <tr><td>Inner join</td><td>Only rows that exist in both tables</td></tr>
+      <tr><td>Full outer</td><td>All rows from both tables</td></tr>
+    </tbody>
+  </table>
+  <div class="slide-num">16 / 20</div>
+</div>
+
+<!-- SLIDE 17 -->
+<div class="slide" id="s17">
+  <div class="logo">LOGO17</div>
+  <h2>Conditional Formatting &amp; Charts</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Conditional Formatting</h3>
+      <ol class="steps" style="margin-bottom:10px">
+        <li>Click the column you want to format</li>
+        <li>Column header dropdown → <strong>Conditional Formatting</strong></li>
+        <li>Choose: Color Scale (gradient low→high) or Single Color (when condition met)</li>
+        <li>Set thresholds and colours → <strong>Apply</strong></li>
+      </ol>
+      <p style="font-size:13px;color:#6C6C6C">Common uses: red/amber/green on revenue; highlight top performers; flag nulls.</p>
+    </div>
+    <div>
+      <h3>Create a Chart</h3>
+      <ol class="steps" style="margin-bottom:10px">
+        <li>Click your grouped table</li>
+        <li>Element menu (⋯) → Transform → <strong>Chart</strong></li>
+        <li>In right panel set X Axis (dimension) and Y Axis (measure)</li>
+        <li>Change chart type: bar, line, scatter, pie</li>
+      </ol>
+      <div class="card" style="font-size:13px;color:#444;padding:12px 16px">
+        <strong>Bar</strong> = compare categories &nbsp;|&nbsp; <strong>Line</strong> = trends over time &nbsp;|&nbsp; <strong>Scatter</strong> = two measures &nbsp;|&nbsp; <strong>Pie</strong> = proportions
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">17 / 20</div>
+</div>
+
+<!-- SLIDE 18 -->
+<div class="slide" id="s18">
+  <div class="logo">LOGO18</div>
+  <h2>Exporting &amp; Sharing</h2>
+  <div class="grid-2" style="margin-bottom:14px">
+    <div>
+      <h3>Export to CSV</h3>
+      <ol class="steps" style="margin-bottom:14px">
+        <li>Hover over the table element</li>
+        <li>Click ⋯ menu → <strong>Export → Download as CSV</strong></li>
+        <li>Active filters apply — you get exactly what you see</li>
+      </ol>
+      <h3>Share a Workbook</h3>
+      <ol class="steps">
+        <li>Click <strong>Share</strong> top-right</li>
+        <li>Add email addresses</li>
+        <li>Set permission: Can View / Can Explore / Can Edit</li>
+      </ol>
+    </div>
+    <div>
+      <table style="margin-bottom:14px">
+        <thead><tr><th>Permission</th><th>What they can do</th></tr></thead>
+        <tbody>
+          <tr><td>Can View</td><td>See published workbook only</td></tr>
+          <tr><td>Can Explore</td><td>Filter and explore (changes personal)</td></tr>
+          <tr><td>Can Edit</td><td>Modify and publish for everyone</td></tr>
+        </tbody>
+      </table>
+      <div class="tip">To share a specific filtered view: set your filters → copy the URL → share it. Recipients see exactly your layout.</div>
+    </div>
+  </div>
+  <div class="slide-num">18 / 20</div>
+</div>
+
+<!-- SLIDE 19 -->
+<div class="slide" id="s19">
+  <div class="logo">LOGO19</div>
+  <h2>Quick Reference</h2>
+  <div class="grid-3" style="margin-bottom:12px">
+    <div class="card-dark">
+      <h4>Text &amp; Type</h4>
+      <ul class="plain" style="font-size:12px">
+        <li><span class="code" style="font-size:11px">Contains([Col], "val")</span> — True/False</li>
+        <li><span class="code" style="font-size:11px">Lower([Col])</span> — lowercase</li>
+        <li><span class="code" style="font-size:11px">Concat([A], " ", [B])</span> — join</li>
+        <li><span class="code" style="font-size:11px">Text([Col])</span> — to text</li>
+        <li><span class="code" style="font-size:11px">Number([Col])</span> — to number</li>
+        <li><span class="code" style="font-size:11px">Date([Col])</span> — to date</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <h4>Aggregate (grouped table)</h4>
+      <ul class="plain" style="font-size:12px">
+        <li><span class="code" style="font-size:11px">Sum([Col])</span> — total</li>
+        <li><span class="code" style="font-size:11px">Count([Col])</span> — row count</li>
+        <li><span class="code" style="font-size:11px">CountDistinct([Col])</span> — unique count</li>
+        <li><span class="code" style="font-size:11px">Avg([Col])</span> — average</li>
+        <li><span class="code" style="font-size:11px">SumIf([Col], condition)</span> — conditional total</li>
+        <li><span class="code" style="font-size:11px">PercentOfTotal([Col])</span> — % of grand total</li>
+        <li><span class="code" style="font-size:11px">GrandTotal([Col])</span> — total ignoring grouping</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <h4>Window (all rows kept)</h4>
+      <ul class="plain" style="font-size:12px">
+        <li><span class="code" style="font-size:11px">CumulativeSum([Col])</span> — running total</li>
+        <li><span class="code" style="font-size:11px">Rank([Col])</span> — rank with gaps</li>
+        <li><span class="code" style="font-size:11px">RankDense([Col])</span> — rank no gaps</li>
+        <li><span class="code" style="font-size:11px">RowNumber()</span> — sequential</li>
+        <li><span class="code" style="font-size:11px">Lag([Col], 1)</span> — prev row value</li>
+        <li><span class="code" style="font-size:11px">Lead([Col], 1)</span> — next row value</li>
+        <li><span class="code" style="font-size:11px">MovingAvg([Col], N)</span> — rolling avg</li>
+        <li><span class="code" style="font-size:11px">FillDown([Col])</span> — fill nulls</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-dark" style="text-align:center;padding:10px">
+    <span class="code" style="font-size:12px">If(condition, "yes", "no")</span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <span class="code" style="font-size:12px">And(c1, c2)</span>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <span class="code" style="font-size:12px">Or(c1, c2)</span>
+  </div>
+  <div class="slide-num">19 / 20</div>
+</div>
+
+<!-- SLIDE 20 -->
+<div class="slide" id="s20">
+  <div class="logo">LOGO20</div>
+  <div class="centered">
+    <h1 style="font-size:52px;margin-bottom:16px">You're ready to explore.</h1>
+    <p class="lead" style="margin-bottom:28px">Explore mode is safe — go try it on any workbook.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:28px">
+      <span class="pill">You can't break anything in Explore mode</span>
+      <span class="pill">Aggregate functions need a grouped table</span>
+      <span class="pill">Use Lower() for case-insensitive text checks</span>
+    </div>
+    <p style="color:#6C6C6C;font-size:15px">lex.faraimo@zincwork.com</p>
+  </div>
+  <div class="slide-num">20 / 20</div>
+</div>
+
+<!-- NAV DOTS -->
+<div class="nav-dots" id="navDots"></div>
+
+<script>
+const LOGO_SVG = (id) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 330" width="110" height="37"><defs><linearGradient id="zg${id}" x1="2448.23" y1="-1225.9" x2="2688.74" y2="-1225.9" gradientTransform="translate(-1061.69 -2405.72) rotate(90)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00ffce"/><stop offset="1" stop-color="#0ee6bd"/></linearGradient></defs><rect width="975" height="330" rx="39.97" ry="39.97" fill="#000"/><path fill="#fff" d="M867.21,177.56h51.57c-8.24-28.23-39.82-45.02-85.02-45.02-23.25,0-44.66,4.96-60.3,13.95-18.2,10.47-27.82,26.14-27.82,45.29s8.7,34.38,25.87,44.54c15.29,9.05,36.81,13.83,62.25,13.83,57.75,0,77.55-24,84.31-39.77h-52.1c-7,8.13-18.27,12.25-33.52,12.25-22.81,0-36.97-11.82-36.97-30.85,0-9.9,3.97-18.15,11.49-23.86,6.67-5.07,15.87-7.86,25.92-7.86,16.51,0,30.11,6.98,34.32,17.49Z"/><polygon fill="#fff" points="318.42 201.75 318.42 245.79 490.72 245.79 490.72 214.33 373.26 214.33 490.72 127.16 490.72 83.12 321.45 83.12 320.65 114.58 435.52 114.58 318.42 201.75"/><path fill="#fff" d="M656.02,159.63c19.32,0,30.85,11.04,30.85,29.54v56.62h48.53l.43-61.88c.1-13.86-4.17-25.24-12.69-33.83-10.38-10.46-26.92-16.22-46.56-16.22-24.81,0-45,8.76-56.85,24.66l-1.96,2.63-5.83-23.79h-40.54v108.44h48.52v-50.5c0-22,13.83-35.66,36.1-35.66Z"/><rect fill="#fff" x="506.15" y="137.36" width="48.95" height="108.44"/><path fill="url(#zg${id})" d="M269.42,217.91V107.63c0-3.57-1.9-6.87-4.99-8.65l-95.21-55.12c-3.1-1.79-6.92-1.79-10.02,0L63.98,98.97c-3.09,1.79-4.99,5.09-4.99,8.65v110.28c0,3.57,1.9,6.87,4.99,8.65l95.21,55.12c3.1,1.79,6.92,1.79,10.02,0l95.21-55.12c3.09-1.79,4.99-5.09,4.99-8.65Z"/><ellipse fill="#fff" cx="530.63" cy="96.37" rx="24.5" ry="21.01"/><polygon points="148.75 91.91 107 116.24 107 133.18 140.53 113.61 140.7 113.78 114.89 161.12 114.89 179.04 172.1 145.83 172.26 146 127.38 209.78 127.38 230 245.75 161.29 227.83 150.93 161.41 189.89 161.25 189.73 203.33 127.42 188.21 118.54 136.59 148.63 136.42 148.46 163.39 100.46 148.75 91.91"/></svg>`;
+
+const total = 20;
+let current = 0;
+
+// Inject logos
+for(let i=1;i<=total;i++){
+  const el = document.querySelector(`#s${i} .logo`);
+  if(el) el.innerHTML = LOGO_SVG(i);
+}
+
+// Build dots
+const dotsEl = document.getElementById('navDots');
+for(let i=0;i<total;i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' active':'');
+  d.addEventListener('click',()=>goTo(i));
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  document.querySelectorAll('.slide')[current].classList.remove('active');
+  document.querySelectorAll('.dot')[current].classList.remove('active');
+  current = Math.max(0, Math.min(total-1, n));
+  document.querySelectorAll('.slide')[current].classList.add('active');
+  document.querySelectorAll('.dot')[current].classList.add('active');
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key===' ') goTo(current+1);
+  if(e.key==='ArrowLeft') goTo(current-1);
+});
+</script>
+</body>
+</html>
